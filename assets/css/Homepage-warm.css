@@ -70,6 +70,30 @@ body {
     min-height: 620px;
 }
 
+.hero-media {
+    overflow: hidden;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(-4%) scale(1.14);
+    transform-origin: center center;
+    will-change: transform;
+    animation: hero-video-pan 28s ease-in-out infinite alternate;
+}
+
+@keyframes hero-video-pan {
+    from {
+        transform: translateX(-4%) scale(1.14);
+    }
+
+    to {
+        transform: translateX(4%) scale(1.14);
+    }
+}
+
 .hero-shade {
     background:
         linear-gradient(90deg, rgba(17, 22, 18, .78), rgba(17, 22, 18, .36) 62%, rgba(17, 22, 18, .12)),
@@ -223,14 +247,29 @@ body {
 
 .room-card {
     background: #292f29;
+    transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .22);
 }
 
 .room-image {
     overflow: hidden;
 }
 
+.room-image img {
+    object-fit: cover;
+    object-position: center;
+}
+
 .room-info {
     padding: 25px 24px 22px;
+    display: grid;
+    gap: 19px;
+    min-height: 240px;
+    grid-template-rows: 1fr auto;
 }
 
 .room-info h3,
@@ -239,32 +278,102 @@ body {
     font-weight: 500;
 }
 
+.room-info h3 {
+    font-size: 30px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
 .room-info p {
     color: #b8bbb2;
-    line-height: 1.75;
+    line-height: 1.82;
+    max-width: 34ch;
+}
+
+.room-collection {
+    margin: 0 0 9px;
+    color: #cdb27c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.room-specs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+}
+
+.room-specs li {
+    color: #a9ada3;
+    font-size: 11px;
+    line-height: 1.5;
+    border-top: 1px solid rgba(220, 202, 167, .22);
+    padding-top: 8px;
 }
 
 .room-bottom {
     border-top: 1px solid rgba(255, 255, 255, .12);
     padding-top: 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .room-bottom strong {
     color: #e2c995;
+    font-size: 20px;
+    letter-spacing: .2px;
 }
 
 .room-bottom a {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     border: 1px solid rgba(196, 166, 111, .65);
-    transition: background .2s ease, color .2s ease;
+    color: #e4c995;
+    font-size: 10px;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    transition: background-color .24s ease, color .24s ease, border-color .24s ease;
 }
 
 .room-bottom a:hover {
     background: var(--gold);
     color: #1b211c;
+    border-color: var(--gold);
+}
+
+.room-bottom a span {
+    transition: transform .24s ease;
+}
+
+.room-bottom a:hover span,
+.room-bottom a:focus-visible span {
+    transform: translateX(2px);
+}
+
+.room-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.room-actions .btn-text {
+    color: #ddc69b;
+    border-bottom-color: rgba(221, 198, 155, .6);
+}
+
+.room-actions .btn-text:hover {
+    color: #fff;
 }
 
 .center-action {
@@ -278,10 +387,19 @@ body {
 .space-card {
     overflow: hidden;
     background: #282d27;
+    border: 1px solid rgba(212, 188, 143, .18);
+    transition: transform .24s ease, box-shadow .24s ease;
+}
+
+.space-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px rgba(24, 21, 17, .2);
 }
 
 .space-card>div {
     padding: 28px;
+    display: grid;
+    gap: 10px;
 }
 
 .space-card h3 {
@@ -290,6 +408,7 @@ body {
 
 .space-card p {
     line-height: 1.8;
+    color: #e1ddd2;
 }
 
 .space-card a {
@@ -297,6 +416,7 @@ body {
     margin-top: 12px;
     color: #dfc48f;
     font-size: 11px;
+    letter-spacing: .45px;
 }
 
 .space-card a:hover {
@@ -309,6 +429,65 @@ body {
 
 .feature-band>div {
     max-width: 620px;
+}
+
+.experiences-section {
+    background: #f8f3ea;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.experience-card {
+    background: #fffdfa;
+    border: 1px solid #e8decc;
+    padding: 28px 26px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 14px;
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-4px);
+    border-color: #ddc9a4;
+    box-shadow: 0 12px 24px rgba(49, 39, 20, .09);
+}
+
+.experience-index {
+    color: #b99a62;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+}
+
+.experience-card h3 {
+    margin: 0;
+    font: 500 28px/1.2 'Playfair Display', serif;
+    color: #27261f;
+}
+
+.experience-card p {
+    margin: 0;
+    line-height: 1.8;
+    color: #6f6a5e;
+}
+
+.experience-card a {
+    color: #8e6d39;
+    font-size: 10px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.experience-card a:hover {
+    color: #5f4c27;
 }
 
 .gallery-grid {
@@ -355,11 +534,6 @@ button {
     font-family: 'DM Sans', sans-serif;
 }
 
-:focus-visible {
-    outline: 2px solid #b99a62;
-    outline-offset: 3px;
-}
-
 @media (max-width: 900px) {
     .site-header {
         min-height: 74px;
@@ -373,6 +547,10 @@ button {
 
     .booking-strip {
         width: min(100% - 36px, 720px);
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -437,6 +615,11 @@ button {
 
     .room-info {
         padding: 22px 20px;
+        min-height: 0;
+    }
+
+    .room-specs {
+        grid-template-columns: 1fr;
     }
 
     .space-card>div {
@@ -450,6 +633,10 @@ button {
     .gallery-grid {
         gap: 9px;
     }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,5 +649,17 @@ button {
     *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+    }
+
+    .hero-video {
+        animation: none;
+        transform: scale(1.08);
+    }
+
+    .room-card:hover,
+    .space-card:hover,
+    .experience-card:hover,
+    .room-bottom a:hover span {
+        transform: none;
     }
 }
